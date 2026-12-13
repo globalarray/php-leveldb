@@ -148,7 +148,7 @@ typedef struct {
 	zend_object std;
 } leveldb_snapshot_object;
 
-#define LEVELDB_INTERNAL_OBJ_FROM_ZOBJ(class_name, obj) ((class_name *)((char *)(obj) - XtOffsetOf(class_name, std)))
+#define LEVELDB_INTERNAL_OBJ_FROM_ZOBJ(class_name, obj) ((class_name *)((char *)(obj) - offsetof(class_name, std)))
 #define LEVELDB_INTERNAL_OBJ_FROM_ZV(obj_name, zv) LEVELDB_INTERNAL_OBJ_FROM_ZOBJ(obj_name, Z_OBJ_P(zv))
 
 #define LEVELDB_OBJ_FROM_ZV(zv) LEVELDB_INTERNAL_OBJ_FROM_ZV(leveldb_object, zv)
@@ -1581,7 +1581,7 @@ PHP_MINIT_FUNCTION(leveldb)
 
 #define DECLARE_OBJ_HANDLERS(class_type) \
 	memcpy(& class_type##_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers)); \
-	class_type##_handlers.offset = XtOffsetOf(class_type, std); \
+	class_type##_handlers.offset = offsetof(class_type, std); \
 	class_type##_handlers.dtor_obj = zend_objects_destroy_object;\
 	class_type##_handlers.free_obj = php_##class_type##_free;
 
